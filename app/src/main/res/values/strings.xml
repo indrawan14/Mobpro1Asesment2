@@ -1,3 +1,34 @@
 <resources>
-    <string name="app_name">Asses2Mopro1</string>
+
+    <string name="app_name">Badai Rent Car</string>
+
+    <string name="list_kosong">Data rental kosong</string>
+
+    <string name="tambah_rental">Tambah rental</string>
+    <string name="ubah_rental">Ubah rental</string>
+
+    <string name="nama">Nama</string>
+    <string name="pemakaian">Pemakaian</string>
+    <string name="referensi">Referensi</string>
+    <string name="unit">Unit</string>
+    <string name="tanggal_sewa">Tanggal Sewa</string>
+    <string name="waktu_sewa">Waktu Sewa</string>
+    <string name="tujuan">Tujuan</string>
+    <string name="keterangan">Keterangan</string>
+    <string name="payment">Payment</string>
+    <string name="pengantaran">Pengantaran</string>
+    <string name="menitipkan">Menitipkan</string>
+
+    <string name="simpan">Simpan</string>
+    <string name="kembali">Kembali</string>
+
+    <string name="hapus_konfirmasi">
+        Hapus data rental ini?
+    </string>
+
+    <string name="hapus">Hapus</string>
+    <string name="batal">Batal</string>
+
+    <string name="fab_desc">Tambah</string>
+
 </resources>

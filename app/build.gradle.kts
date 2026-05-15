@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.mindrawan008.asses2mobpro1"
+    namespace = "com.mindrawan008.asses2mopro1"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -13,7 +13,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.mindrawan008.asses2mobpro1"
+        applicationId = "com.mindrawan008.asses2mopro1"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
