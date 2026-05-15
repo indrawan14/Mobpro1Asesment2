@@ -10,6 +10,7 @@ import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -42,6 +43,10 @@ fun DetailScreen(
     var payment by remember { mutableStateOf("") }
     var pengantaran by remember { mutableStateOf("") }
     var menitipkan by remember { mutableStateOf("") }
+
+    var errorMessage by remember {
+        mutableStateOf("")
+    }
 
     var showDialog by remember {
         mutableStateOf(false)
@@ -77,6 +82,13 @@ fun DetailScreen(
 
             TopAppBar(
 
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color(0xFF1976D2),
+                    titleContentColor = Color.White,
+                    navigationIconContentColor = Color.White,
+                    actionIconContentColor = Color.White
+                ),
+
                 navigationIcon = {
 
                     IconButton(
@@ -106,6 +118,24 @@ fun DetailScreen(
 
                     IconButton(
                         onClick = {
+
+                            if (
+                                nama.isBlank() ||
+                                pemakaian.isBlank() ||
+                                referensi.isBlank() ||
+                                unit.isBlank() ||
+                                tanggalSewa.isBlank() ||
+                                waktuSewa.isBlank() ||
+                                tujuan.isBlank() ||
+                                keterangan.isBlank() ||
+                                payment.isBlank()
+                            ) {
+
+                                errorMessage = "error"
+                                return@IconButton
+                            }
+
+                            errorMessage = ""
 
                             if (id == null) {
 
@@ -203,68 +233,176 @@ fun DetailScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
 
-            OutlinedTextField(
-                value = nama,
-                onValueChange = { nama = it },
-                label = { Text("Nama") },
-                modifier = Modifier.fillMaxWidth()
-            )
+            Column {
 
-            OutlinedTextField(
-                value = pemakaian,
-                onValueChange = { pemakaian = it },
-                label = { Text("Pemakaian") },
-                modifier = Modifier.fillMaxWidth()
-            )
+                if (nama.isBlank() && errorMessage.isNotEmpty()) {
 
-            OutlinedTextField(
-                value = referensi,
-                onValueChange = { referensi = it },
-                label = { Text("Referensi") },
-                modifier = Modifier.fillMaxWidth()
-            )
+                    Text(
+                        text = "Nama wajib diisi",
+                        color = Color.Red
+                    )
+                }
 
-            OutlinedTextField(
-                value = unit,
-                onValueChange = { unit = it },
-                label = { Text("Unit") },
-                modifier = Modifier.fillMaxWidth()
-            )
+                OutlinedTextField(
+                    value = nama,
+                    onValueChange = { nama = it },
+                    label = { Text("Nama") },
+                    isError = nama.isBlank() && errorMessage.isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
 
-            OutlinedTextField(
-                value = tanggalSewa,
-                onValueChange = { tanggalSewa = it },
-                label = { Text("Tanggal Sewa") },
-                modifier = Modifier.fillMaxWidth()
-            )
+            Column {
 
-            OutlinedTextField(
-                value = waktuSewa,
-                onValueChange = { waktuSewa = it },
-                label = { Text("Waktu Sewa") },
-                modifier = Modifier.fillMaxWidth()
-            )
+                if (pemakaian.isBlank() && errorMessage.isNotEmpty()) {
 
-            OutlinedTextField(
-                value = tujuan,
-                onValueChange = { tujuan = it },
-                label = { Text("Tujuan") },
-                modifier = Modifier.fillMaxWidth()
-            )
+                    Text(
+                        text = "Pemakaian wajib diisi",
+                        color = Color.Red
+                    )
+                }
 
-            OutlinedTextField(
-                value = keterangan,
-                onValueChange = { keterangan = it },
-                label = { Text("Keterangan") },
-                modifier = Modifier.fillMaxWidth()
-            )
+                OutlinedTextField(
+                    value = pemakaian,
+                    onValueChange = { pemakaian = it },
+                    label = { Text("Pemakaian") },
+                    isError = pemakaian.isBlank() && errorMessage.isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
 
-            OutlinedTextField(
-                value = payment,
-                onValueChange = { payment = it },
-                label = { Text("Payment") },
-                modifier = Modifier.fillMaxWidth()
-            )
+            Column {
+
+                if (referensi.isBlank() && errorMessage.isNotEmpty()) {
+
+                    Text(
+                        text = "Referensi wajib diisi",
+                        color = Color.Red
+                    )
+                }
+
+                OutlinedTextField(
+                    value = referensi,
+                    onValueChange = { referensi = it },
+                    label = { Text("Referensi") },
+                    isError = referensi.isBlank() && errorMessage.isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
+            Column {
+
+                if (unit.isBlank() && errorMessage.isNotEmpty()) {
+
+                    Text(
+                        text = "Unit wajib diisi",
+                        color = Color.Red
+                    )
+                }
+
+                OutlinedTextField(
+                    value = unit,
+                    onValueChange = { unit = it },
+                    label = { Text("Unit") },
+                    isError = unit.isBlank() && errorMessage.isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
+            Column {
+
+                if (tanggalSewa.isBlank() && errorMessage.isNotEmpty()) {
+
+                    Text(
+                        text = "Tanggal sewa wajib diisi",
+                        color = Color.Red
+                    )
+                }
+
+                OutlinedTextField(
+                    value = tanggalSewa,
+                    onValueChange = { tanggalSewa = it },
+                    label = { Text("Tanggal Sewa") },
+                    isError = tanggalSewa.isBlank() && errorMessage.isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
+            Column {
+
+                if (waktuSewa.isBlank() && errorMessage.isNotEmpty()) {
+
+                    Text(
+                        text = "Waktu sewa wajib diisi",
+                        color = Color.Red
+                    )
+                }
+
+                OutlinedTextField(
+                    value = waktuSewa,
+                    onValueChange = { waktuSewa = it },
+                    label = { Text("Waktu Sewa") },
+                    isError = waktuSewa.isBlank() && errorMessage.isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
+            Column {
+
+                if (tujuan.isBlank() && errorMessage.isNotEmpty()) {
+
+                    Text(
+                        text = "Tujuan wajib diisi",
+                        color = Color.Red
+                    )
+                }
+
+                OutlinedTextField(
+                    value = tujuan,
+                    onValueChange = { tujuan = it },
+                    label = { Text("Tujuan") },
+                    isError = tujuan.isBlank() && errorMessage.isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
+            Column {
+
+                if (keterangan.isBlank() && errorMessage.isNotEmpty()) {
+
+                    Text(
+                        text = "Keterangan wajib diisi",
+                        color = Color.Red
+                    )
+                }
+
+                OutlinedTextField(
+                    value = keterangan,
+                    onValueChange = { keterangan = it },
+                    label = { Text("Keterangan") },
+                    isError = keterangan.isBlank() && errorMessage.isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
+            Column {
+
+                if (payment.isBlank() && errorMessage.isNotEmpty()) {
+
+                    Text(
+                        text = "Payment wajib diisi",
+                        color = Color.Red
+                    )
+                }
+
+                OutlinedTextField(
+                    value = payment,
+                    onValueChange = { payment = it },
+                    label = { Text("Payment") },
+                    isError = payment.isBlank() && errorMessage.isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
 
             OutlinedTextField(
                 value = pengantaran,
