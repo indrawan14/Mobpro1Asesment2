@@ -44,8 +44,8 @@ fun DetailScreen(
     var pengantaran by remember { mutableStateOf("") }
     var menitipkan by remember { mutableStateOf("") }
 
-    var errorMessage by remember {
-        mutableStateOf("")
+    var showError by remember {
+        mutableStateOf(false)
     }
 
     var showDialog by remember {
@@ -131,11 +131,13 @@ fun DetailScreen(
                                 payment.isBlank()
                             ) {
 
-                                errorMessage = "error"
+                                showError = true
                                 return@IconButton
                             }
 
-                            errorMessage = ""
+                            if (showError) {
+                                showError = false
+                            }
 
                             if (id == null) {
 
@@ -210,10 +212,10 @@ fun DetailScreen(
                                     },
 
                                     onClick = {
-
                                         expanded = false
-
-                                        showDialog = true
+                                        if (!showDialog) {
+                                            showDialog = true
+                                        }
                                     }
                                 )
                             }
@@ -235,7 +237,7 @@ fun DetailScreen(
 
             Column {
 
-                if (nama.isBlank() && errorMessage.isNotEmpty()) {
+                if (nama.isBlank() && showError) {
 
                     Text(
                         text = "Nama wajib diisi",
@@ -247,14 +249,14 @@ fun DetailScreen(
                     value = nama,
                     onValueChange = { nama = it },
                     label = { Text("Nama") },
-                    isError = nama.isBlank() && errorMessage.isNotEmpty(),
+                    isError = nama.isBlank() && showError,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
 
             Column {
 
-                if (pemakaian.isBlank() && errorMessage.isNotEmpty()) {
+                if (pemakaian.isBlank() && showError) {
 
                     Text(
                         text = "Pemakaian wajib diisi",
@@ -266,14 +268,14 @@ fun DetailScreen(
                     value = pemakaian,
                     onValueChange = { pemakaian = it },
                     label = { Text("Pemakaian") },
-                    isError = pemakaian.isBlank() && errorMessage.isNotEmpty(),
+                    isError = pemakaian.isBlank() && showError,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
 
             Column {
 
-                if (referensi.isBlank() && errorMessage.isNotEmpty()) {
+                if (referensi.isBlank() && showError) {
 
                     Text(
                         text = "Referensi wajib diisi",
@@ -285,14 +287,14 @@ fun DetailScreen(
                     value = referensi,
                     onValueChange = { referensi = it },
                     label = { Text("Referensi") },
-                    isError = referensi.isBlank() && errorMessage.isNotEmpty(),
+                    isError = referensi.isBlank() && showError,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
 
             Column {
 
-                if (unit.isBlank() && errorMessage.isNotEmpty()) {
+                if (unit.isBlank() && showError) {
 
                     Text(
                         text = "Unit wajib diisi",
@@ -304,14 +306,14 @@ fun DetailScreen(
                     value = unit,
                     onValueChange = { unit = it },
                     label = { Text("Unit") },
-                    isError = unit.isBlank() && errorMessage.isNotEmpty(),
+                    isError = unit.isBlank() && showError,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
 
             Column {
 
-                if (tanggalSewa.isBlank() && errorMessage.isNotEmpty()) {
+                if (tanggalSewa.isBlank() && showError) {
 
                     Text(
                         text = "Tanggal sewa wajib diisi",
@@ -323,14 +325,14 @@ fun DetailScreen(
                     value = tanggalSewa,
                     onValueChange = { tanggalSewa = it },
                     label = { Text("Tanggal Sewa") },
-                    isError = tanggalSewa.isBlank() && errorMessage.isNotEmpty(),
+                    isError = tanggalSewa.isBlank() && showError,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
 
             Column {
 
-                if (waktuSewa.isBlank() && errorMessage.isNotEmpty()) {
+                if (waktuSewa.isBlank() && showError) {
 
                     Text(
                         text = "Waktu sewa wajib diisi",
@@ -342,14 +344,14 @@ fun DetailScreen(
                     value = waktuSewa,
                     onValueChange = { waktuSewa = it },
                     label = { Text("Waktu Sewa") },
-                    isError = waktuSewa.isBlank() && errorMessage.isNotEmpty(),
+                    isError = waktuSewa.isBlank() && showError,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
 
             Column {
 
-                if (tujuan.isBlank() && errorMessage.isNotEmpty()) {
+                if (tujuan.isBlank() && showError) {
 
                     Text(
                         text = "Tujuan wajib diisi",
@@ -361,14 +363,14 @@ fun DetailScreen(
                     value = tujuan,
                     onValueChange = { tujuan = it },
                     label = { Text("Tujuan") },
-                    isError = tujuan.isBlank() && errorMessage.isNotEmpty(),
+                    isError = tujuan.isBlank() && showError,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
 
             Column {
 
-                if (keterangan.isBlank() && errorMessage.isNotEmpty()) {
+                if (keterangan.isBlank() && showError) {
 
                     Text(
                         text = "Keterangan wajib diisi",
@@ -380,14 +382,14 @@ fun DetailScreen(
                     value = keterangan,
                     onValueChange = { keterangan = it },
                     label = { Text("Keterangan") },
-                    isError = keterangan.isBlank() && errorMessage.isNotEmpty(),
+                    isError = keterangan.isBlank() && showError,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
 
             Column {
 
-                if (payment.isBlank() && errorMessage.isNotEmpty()) {
+                if (payment.isBlank() && showError) {
 
                     Text(
                         text = "Payment wajib diisi",
@@ -399,7 +401,7 @@ fun DetailScreen(
                     value = payment,
                     onValueChange = { payment = it },
                     label = { Text("Payment") },
-                    isError = payment.isBlank() && errorMessage.isNotEmpty(),
+                    isError = payment.isBlank() && showError,
                     modifier = Modifier.fillMaxWidth()
                 )
             }

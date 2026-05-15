@@ -7,10 +7,9 @@ import com.mindrawan008.asses2mopro1.model.RentalMobil
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 
 class MainViewModel(
-    private val dao: RentalMobilDao
+    dao: RentalMobilDao
 ) : ViewModel() {
 
     val data: StateFlow<List<RentalMobil>> =
@@ -19,11 +18,4 @@ class MainViewModel(
             started = SharingStarted.WhileSubscribed(),
             initialValue = emptyList()
         )
-
-    fun delete(rentalMobil: RentalMobil) {
-
-        viewModelScope.launch {
-            dao.delete(rentalMobil)
-        }
-    }
 }

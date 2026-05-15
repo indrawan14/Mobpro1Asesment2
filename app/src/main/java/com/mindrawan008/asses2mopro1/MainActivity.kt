@@ -13,9 +13,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()
-
         setContent {
-            Asses2Mopro1Theme() {
+            Asses2Mopro1Theme{
                 SetupNavGraph()
             }
         }

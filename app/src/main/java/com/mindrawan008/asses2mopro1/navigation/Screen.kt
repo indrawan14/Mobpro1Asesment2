@@ -13,6 +13,4 @@ sealed class Screen(val route: String) {
             return "detail/$id"
         }
     }
-
-    data object About : Screen("about")
 }
